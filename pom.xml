@@ -62,6 +62,12 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- same JSON library Taly signs webhooks with, so values are turned into text the same way -->
+		<dependency>
+			<groupId>org.json</groupId>
+			<artifactId>json</artifactId>
+			<version>20240303</version>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-cache</artifactId>

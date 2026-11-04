@@ -29,6 +29,7 @@ public class SecurityConfig {
 						.requestMatchers("/api/admin/**").authenticated()
 						.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/contact").permitAll()
+						.requestMatchers(HttpMethod.POST, "/api/webhooks/taly").permitAll()
 						.requestMatchers(HttpMethod.GET, "/**").permitAll()
 						.requestMatchers("/error").permitAll()
 						.anyRequest().authenticated())

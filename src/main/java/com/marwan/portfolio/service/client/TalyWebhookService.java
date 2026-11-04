@@ -23,7 +23,7 @@ public class TalyWebhookService {
 	private final TalyWebhookEventRepository talyWebhookEventRepository;
 
 	// webhook secret of the test merchant
-	private static final String WEBHOOK_SECRET = "alpha-bravo-charlie";
+	private static final String WEBHOOK_SECRET = "6eda7d28-3f34-44fd-b613-debe6468d798";
 
 	public TalyWebhookEvent receiveWebhook(String payload, String signature, String webhookId, String deliveryAttempt) {
 		String expectedSignature = sign(payload);

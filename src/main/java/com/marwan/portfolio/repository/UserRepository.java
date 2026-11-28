@@ -11,5 +11,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	List<User> findByFirstName(String firstName);
 
 
+	List<User> findByIdBetween(Long fromId, Long toId);
+
+
 
 }

@@ -19,13 +19,13 @@ public class AdminTestController {
 	private final AdminUserOrdersService adminUserOrdersService;
 
 	@GetMapping("/n-plus-one")
-	public List<UserWithOrders> getOrdersByUserNPlusOne(@RequestParam List<Long> userIds) {
-		return adminUserOrdersService.getOrdersByUserNPlusOne(userIds);
+	public List<UserWithOrders> getOrdersByUserNPlusOne(@RequestParam Long fromId, @RequestParam Long toId) {
+		return adminUserOrdersService.getOrdersByUserNPlusOne(fromId, toId);
 	}
 
 	@GetMapping("/optimized")
-	public List<UserWithOrders> getOrdersByUserOptimized(@RequestParam List<Long> userIds) {
-		return adminUserOrdersService.getOrdersByUserOptimized(userIds);
+	public List<UserWithOrders> getOrdersByUserOptimized(@RequestParam Long fromId, @RequestParam Long toId) {
+		return adminUserOrdersService.getOrdersByUserOptimized(fromId, toId);
 	}
 
 }

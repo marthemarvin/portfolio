@@ -24,9 +24,9 @@ public class AdminUserOrdersService {
 
 
     // N+1: 1 query for the users + 1 query per user for their orders
-    public List<UserWithOrders> getOrdersByUserNPlusOne(List<Long> userIds) {
+    public List<UserWithOrders> getOrdersByUserNPlusOne(Long fromId, Long toId) {
 
-        List<User> users = userRepository.findAllById(userIds);
+        List<User> users = userRepository.findByIdBetween(fromId, toId);
 
         List<UserWithOrders> usersWithOrders = new ArrayList<>();
 
@@ -40,9 +40,11 @@ public class AdminUserOrdersService {
     }
 
 
-    public List<UserWithOrders> getOrdersByUserOptimized(List<Long> userIds) {
+    public List<UserWithOrders> getOrdersByUserOptimized(Long fromId, Long toId) {
 
-        List<User> users = userRepository.findAllById(userIds);
+        List<User> users = userRepository.findByIdBetween(fromId, toId);
+
+        List<Long> userIds = users.stream().map(User::getId).toList();
 
         List<Order> orders = orderRepository.findByUserIdIn(userIds);
 
